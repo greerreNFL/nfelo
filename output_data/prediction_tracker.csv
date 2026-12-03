@@ -1,7 +1,7 @@
 home_team,away_team,nfelo_projected_home_spread,nfelo_projected_home_win_probability,projected_winner,projected_winner_probability
 DEN,MIA,-16.5,0.926,DEN,0.926
 CLE,CIN,7.0,0.255,CIN,0.745
-NE,BUF,7.0,0.259,BUF,0.741
+NE,BUF,6.5,0.271,BUF,0.729
 ATL,DET,5.5,0.301,DET,0.699
 TB,LAC,-5.5,0.694,TB,0.694
 MIN,CAR,-5.0,0.678,MIN,0.678
