@@ -1,7 +1,7 @@
 home_team,away_team,nfelo_projected_home_spread,nfelo_projected_home_win_probability,projected_winner,projected_winner_probability
 MIA,CHI,13.5,0.114,CHI,0.886
 DET,TEN,-10.0,0.823,DET,0.823
-SEA,NYG,-8.0,0.773,SEA,0.773
+SEA,NYG,-8.5,0.786,SEA,0.786
 CAR,NO,-5.5,0.699,CAR,0.699
 JAX,PIT,-5.0,0.679,JAX,0.679
 NYJ,DEN,5.0,0.321,DEN,0.679
@@ -13,4 +13,4 @@ BAL,TB,-2.5,0.595,BAL,0.595
 GB,BUF,2.5,0.405,BUF,0.595
 CIN,KC,1.5,0.444,KC,0.556
 LV,LAC,-1.0,0.54,LV,0.54
-PHI,IND,-1.0,0.533,PHI,0.533
+PHI,IND,-0.5,0.516,PHI,0.516
