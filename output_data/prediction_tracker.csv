@@ -1,7 +1,7 @@
 home_team,away_team,nfelo_projected_home_spread,nfelo_projected_home_win_probability,projected_winner,projected_winner_probability
 IND,CIN,9.5,0.194,CIN,0.806
 NO,ARI,-7.5,0.76,NO,0.76
-DET,NYG,-6.5,0.73,DET,0.73
+DET,NYG,-7.0,0.745,DET,0.745
 MIN,WAS,-6.0,0.716,MIN,0.716
 PHI,HOU,5.5,0.308,HOU,0.692
 ATL,TB,4.5,0.329,TB,0.671
