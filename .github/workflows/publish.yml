@@ -1,0 +1,51 @@
+name: Publish nfelo outputs
+
+on:
+  repository_dispatch:
+    types: [publish_nfelo]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install requirements
+        run: python -m pip install -r requirements.txt
+
+      - name: Download public CSVs
+        env:
+          STORAGE_URL: ${{ secrets.STORAGE_URL }}
+          STORAGE_KEY: ${{ secrets.STORAGE_KEY }}
+          NFELO_STORAGE_PATH: ${{ secrets.NFELO_STORAGE_PATH }}
+        run: python workflow.py run
+
+      - name: Publish changed CSVs
+        run: |
+          git add -- output_data/nfelo_games.csv \
+            output_data/historic_projected_spreads.csv \
+            output_data/elo_snapshot.csv \
+            output_data/prediction_tracker.csv
+          if git diff --cached --quiet; then
+            echo "Public CSVs are unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update nfelo outputs"
+          git push origin HEAD:main
+
+      - name: Report publication even when the CSVs are unchanged
+        env:
+          REPORT_URL: ${{ secrets.REPORT_URL }}
+          REPORT_TOKEN: ${{ secrets.REPORT_TOKEN }}
+        run: python workflow.py report

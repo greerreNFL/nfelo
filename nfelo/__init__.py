@@ -1,10 +1,6 @@
-__version__ = "DEPRECATED"
+## local ##
+from .external_client import ExternalClient
+from .scripts import OUTPUT_FILES, fetch_nfelo
 
-from .scripts import fetch_nfelo
-from .storage import (
-    OUTPUT_FILES,
-    load_env,
-    list_output_objects,
-    output_updated_at,
-    outputs_updated_since,
-)
+
+__version__ = 'DEPRECATED'
